@@ -1,0 +1,23 @@
+# Cloudflare Worker for the Mizan WhatsApp bot. Free plan is enough.
+# Setup steps: bot/README.md
+name = "mizan-bot"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+GRAPH_VERSION = "v26.0"
+# From Meta > WhatsApp > API Setup ("Phone number ID"). Not a secret.
+PHONE_NUMBER_ID = ""
+# Optional: shared well map URL from sync/README.md. Leave empty to switch it off.
+COMMUNITY_URL = ""
+
+# Run `npx wrangler kv namespace create FARMS` and paste the id it prints here.
+[[kv_namespaces]]
+binding = "FARMS"
+id = "PASTE_KV_NAMESPACE_ID_HERE"
+
+# Secrets are NOT written here. Set them with:
+#   npx wrangler secret put WHATSAPP_TOKEN
+#   npx wrangler secret put APP_SECRET
+#   npx wrangler secret put VERIFY_TOKEN
+#   npx wrangler secret put KEY_SALT

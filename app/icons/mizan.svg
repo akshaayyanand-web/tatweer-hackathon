@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mizan">
+  <!-- A water drop balanced on a palm trunk: "mizan" means balance. -->
+  <rect width="64" height="64" rx="14" fill="#f6eedf"/>
+  <path d="M32 50 V26" stroke="#7a4b2a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M14 26 H50" stroke="#2f5d3a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M18 26 l-6 12 h12 z" fill="#2f5d3a"/>
+  <path d="M46 26 l-6 12 h12 z" fill="#2f5d3a"/>
+  <path d="M32 8 C26 16 24 19 24 22 a8 8 0 0 0 16 0 c0-3-2-6-8-14z" fill="#2b6f8f"/>
+  <path d="M24 54 H40" stroke="#7a4b2a" stroke-width="4" stroke-linecap="round"/>
+</svg>

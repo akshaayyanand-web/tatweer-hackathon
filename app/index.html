@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f5d3a">
+  <meta name="description" content="Mizan helps Al Dhafra farms keep more water in the well.">
+  <title>Mizan · Keep more water in your well</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/mizan.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <img src="icons/mizan.svg" alt="" class="logo" width="40" height="40">
+    <div class="brand">
+      <h1 data-t="appName">Mizan</h1>
+      <p data-t="tagline">Keep more water in your well</p>
+    </div>
+    <button id="lang" type="button" class="lang">عربي</button>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button id="tab-chat" role="tab" type="button" data-t="tabChat">Chat</button>
+    <button id="tab-farm" role="tab" type="button" data-t="tabFarm">My farm</button>
+    <button id="tab-map" role="tab" type="button" data-t="tabMap">Well map</button>
+  </nav>
+
+  <main>
+    <section id="view-chat" class="view chat-view" role="tabpanel" aria-labelledby="tab-chat">
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <div id="composer" class="composer"></div>
+    </section>
+
+    <section id="view-farm" class="view" role="tabpanel" aria-labelledby="tab-farm" hidden>
+      <div id="farm" class="farm"></div>
+    </section>
+
+    <section id="view-map" class="view" role="tabpanel" aria-labelledby="tab-map" hidden>
+      <div id="map-info" class="map-info"></div>
+      <div id="map-canvas" class="map-canvas"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

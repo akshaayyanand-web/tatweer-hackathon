@@ -1,0 +1,11 @@
+{
+  "name": "Mizan · Keep more water in your well",
+  "short_name": "Mizan",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6eedf",
+  "theme_color": "#2f5d3a",
+  "icons": [
+    { "src": "icons/mizan.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
