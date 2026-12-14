@@ -1,6 +1,6 @@
 // What Mizan tells the farmer, as a list of plain messages.
 // The web app shows them as chat bubbles; the WhatsApp bot sends them as messages.
-import { flows, mixAdvice, savings, roHealth, wellTrend, distanceM } from './calc.js';
+import { flows, mixAdvice, savings, roHealth, wellTrend, distanceM, CROPS } from './calc.js';
 
 export function analyse(profile, reading) {
   const flow = flows({ bucketL: profile.bucketL, cleanSec: reading.cleanSec, brineSec: reading.brineSec, hours: reading.hours });
@@ -69,15 +69,40 @@ export function trendMessage(p, readings, t, f, emptyKey = 'trendNeedMore') {
   return trend.alert ? t('trendAlert', v) : t('trendOk', v);
 }
 
-// After a weekly reading.
+// What the farmer said about the plants this week: 'good', 'crust' or 'stressed'.
+const PLANT_MSG = { good: 'plantsGood', crust: 'plantsCrust', stressed: 'plantsStressed' };
+const PLANT_LABEL = { good: 'plantsBtnGood', crust: 'plantsBtnCrust', stressed: 'plantsBtnStressed' };
+
+// After a weekly reading. If the plants look stressed, there is no mix advice this week.
 export function weeklyMessages(p, readings, t, f) {
   const last = readings[readings.length - 1];
   return [
     t('weeklyThanks', { name: p.name }),
     ...healthMessages(p, readings, t, f),
     trendMessage(p, readings, t, f),
-    ...adviceMessages(p, last, t, f)
-  ];
+    PLANT_MSG[last.plants] ? t(PLANT_MSG[last.plants]) : null,
+    ...(last.plants === 'stressed' ? [] : adviceMessages(p, last, t, f))
+  ].filter(Boolean);
+}
+
+const capitalise = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+// The working behind the mix, so the farmer (or their adviser) can check it.
+export function whyMessage(p, r, t, f) {
+  const { advice } = analyse(p, r);
+  if (advice.status !== 'mix') return null;
+  return t('farmWhyText', {
+    cropName: capitalise(f.cropName(p.crop)), unit: f.unitLabel(p.unit),
+    limit: f.fmtSalt(CROPS[p.crop].ecw, p.unit), target: f.fmtSalt(advice.target, p.unit),
+    well: f.fmtSalt(r.wellDsm, p.unit), ro: f.fmtSalt(r.roDsm, p.unit),
+    b: f.bucketWord(advice.bucketsPer10), mix: f.fmtSalt(advice.mixDsm, p.unit)
+  });
+}
+
+// How many weekly checks said the plants and soil were fine.
+export function plantProof(readings) {
+  const checked = readings.filter(r => PLANT_MSG[r.plants]);
+  return { total: checked.length, good: checked.filter(r => r.plants === 'good').length };
 }
 
 function trendLine(readings, t, f) {
@@ -105,7 +130,9 @@ export function techSummary(p, readings, t, f) {
       date: first.date, cleanPct: f.pct(analyse(p, first).flow.recovery),
       well: f.fmtSalt(first.wellDsm, p.unit), ro: f.fmtSalt(first.roDsm, p.unit), unit: f.unitLabel(p.unit)
     }) : null,
-    advice.status === 'mix' ? t('sumMix', { b: f.bucketWord(advice.bucketsPer10) }) : t('farmMixNone'),
+    last.plants === 'stressed' ? t('farmMixPaused')
+      : advice.status === 'mix' ? t('sumMix', { b: f.bucketWord(advice.bucketsPer10) }) : t('farmMixNone'),
+    PLANT_LABEL[last.plants] ? t('sumPlants', { state: t(PLANT_LABEL[last.plants]) }) : null,
     ...healthMessages(p, readings, t, f).map(m => `• ${m}`),
     trendLine(readings, t, f),
     '',
@@ -118,6 +145,6 @@ export function techSummary(p, readings, t, f) {
 export function workerMessage(p, readings, t, f) {
   const last = readings[readings.length - 1];
   const { advice } = analyse(p, last);
-  if (advice.status !== 'mix') return null;
+  if (advice.status !== 'mix' || last.plants === 'stressed') return null;
   return t('workerMix', { cropName: f.cropName(p.crop), b: f.bucketWord(advice.bucketsPer10) });
 }

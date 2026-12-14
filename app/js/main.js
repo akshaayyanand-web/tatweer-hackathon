@@ -1,10 +1,11 @@
 // Mizan: the chat, "My farm" and the well map.
 import { makeT } from './i18n.js';
 import * as store from './store.js';
-import { toDsm, fromDsm, wellTrend, saltBand, distanceM, parseLocation } from './calc.js';
+import { toDsm, fromDsm, wellTrend, saltBand, distanceM, parseLocation, CROP_CHOICES } from './calc.js';
 import { makeFormat, parseNum } from './format.js';
 import {
-  analyse, setupMessages, weeklyMessages, healthMessages, trendMessage, techSummary, workerMessage
+  analyse, setupMessages, weeklyMessages, healthMessages, trendMessage, techSummary, workerMessage,
+  whyMessage, plantProof
 } from './report.js';
 import { communityOn, shareReading, fetchWells } from './community.js';
 import { BOT_NUMBER } from './config.js';
@@ -73,7 +74,23 @@ async function say(text) {
 }
 
 const me = text => bubble(text, 'me');
-const clearComposer = () => composerEl.replaceChildren();
+
+// The stopwatch for the bucket test; stopped whenever the question changes.
+let timerTick = null;
+const stopTimer = () => { clearInterval(timerTick); timerTick = null; };
+const clearComposer = () => { stopTimer(); composerEl.replaceChildren(); };
+
+// Picture guide for the bucket test (a tester asked for pictures).
+async function showGuide() {
+  const b = h('div', { class: 'bubble bot guide' },
+    h('img', { src: 'img/bucket-test.svg', alt: t('guideAlt'), width: '640', height: '380' }),
+    t('guideSteps'));
+  chatEl.append(b);
+  b.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  await wait(600);
+}
+
+const capitalise = s => s.charAt(0).toUpperCase() + s.slice(1);
 
 function timeGreeting() {
   return new Date().getHours() < 12 ? t('morning') : t('evening');
@@ -91,8 +108,8 @@ const SALT_STEPS = [
 ];
 
 const BUCKET_STEPS = [
-  numberStep('cleanSec', 'cleanSec'),
-  numberStep('brineSec', 'brineSec'),
+  numberStep('cleanSec', 'cleanSec', { timer: true }),
+  numberStep('brineSec', 'brineSec', { timer: true }),
   numberStep('hours', 'hours')
 ];
 
@@ -101,12 +118,14 @@ const SETUP = [
   { key: 'farm', ask: d => t('farmName', { name: d.name }), input: 'text', set: (d, v) => { d.farm = v.slice(0, 40); } },
   {
     key: 'crop', ask: () => t('crop'), input: 'choice',
-    choices: () => [['dates', t('cropDates')], ['alfalfa', t('cropAlfalfa')], ['vegetables', t('cropVegetables')]],
+    choices: () => CROP_CHOICES.map(k => [k, capitalise(t(`crop_${k}`))]),
     set: (d, v) => { d.crop = v; }
   },
-  numberStep('bucketL', 'bucket', { hint: () => t('bucketHint') }),
-  ...BUCKET_STEPS,
-  ...SALT_STEPS,
+  numberStep('bucketL', 'bucket', { intro: () => t('roExplain'), hint: () => t('bucketHint') }),
+  { ...BUCKET_STEPS[0], guide: true }, // first time: show the picture guide
+  ...BUCKET_STEPS.slice(1),
+  { ...SALT_STEPS[0], hint: () => t('saltHint') },
+  SALT_STEPS[1],
   numberStep('costPerDay', 'cost', { optional: true }),
   { key: 'well', ask: () => t('wellLoc'), input: 'location', optional: true, set: (d, v) => { d.well = v; } },
   { key: 'pit', ask: () => t('pitLoc'), input: 'location', optional: true, when: d => !!d.well, set: (d, v) => { d.pit = v; } },
@@ -117,7 +136,15 @@ const SETUP = [
   }
 ];
 
-const WEEKLY = [...BUCKET_STEPS, ...SALT_STEPS];
+const WEEKLY = [
+  ...BUCKET_STEPS,
+  ...SALT_STEPS,
+  {
+    key: 'plants', ask: () => t('plantsQ'), input: 'choice',
+    choices: () => [['good', t('plantsBtnGood')], ['crust', t('plantsBtnCrust')], ['stressed', t('plantsBtnStressed')]],
+    set: (d, v) => { d.plants = v; }
+  }
+];
 
 let flow = null; // { steps, i, draft, onDone }
 
@@ -137,6 +164,8 @@ async function nextStep() {
   }
   const step = f.steps[f.i];
   clearComposer();
+  if (step.intro) await say(step.intro(f.draft));
+  if (step.guide) await showGuide();
   await say(step.ask(f.draft));
   if (step.hint) await say(step.hint(f.draft));
   if (flow !== f) return; // language changed or restarted while typing
@@ -173,6 +202,7 @@ function renderInput(step) {
       }
     };
     input.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+    if (step.timer) composerEl.append(timerRow(input));
     composerEl.append(h('div', { class: 'row' }, input, h('button', { type: 'button', onclick: send }, t('btnSend')), skipButton(step)));
     input.focus();
   }
@@ -238,6 +268,35 @@ function renderInput(step) {
   }
 }
 
+// Start when the water hits the bucket, stop when it's full: the seconds go in the box.
+function timerRow(input) {
+  let startAt = null;
+  const readout = h('span', { class: 'timer-read', 'aria-live': 'polite' });
+  const btn = h('button', {
+    type: 'button', class: 'timer',
+    onclick: () => {
+      if (startAt === null) {
+        startAt = performance.now();
+        btn.textContent = t('btnTimerStop');
+        btn.classList.add('running');
+        readout.textContent = '0.0 s';
+        timerTick = setInterval(() => { readout.textContent = `${((performance.now() - startAt) / 1000).toFixed(1)} s`; }, 100);
+      } else {
+        const secs = Math.round((performance.now() - startAt) / 100) / 10;
+        stopTimer();
+        startAt = null;
+        btn.textContent = t('btnTimerStart');
+        btn.classList.remove('running');
+        readout.textContent = `${secs} s`;
+        input.value = String(secs);
+        input.focus();
+      }
+    }
+  }, t('btnTimerStart'));
+  return h('div', { class: 'row timer-row' }, btn, readout,
+    h('button', { type: 'button', class: 'ghost', onclick: showGuide }, t('btnHowTo')));
+}
+
 function menuButtons() {
   clearComposer();
   composerEl.append(h('div', { class: 'choices' },
@@ -252,7 +311,10 @@ const sayAll = async messages => { for (const m of messages) await say(m); };
 // ---------- after setup ----------
 
 function readingFromDraft(d) {
-  return { date: today(), cleanSec: d.cleanSec, brineSec: d.brineSec, hours: d.hours, wellDsm: d.wellDsm, roDsm: d.roDsm };
+  return {
+    date: today(), cleanSec: d.cleanSec, brineSec: d.brineSec, hours: d.hours,
+    wellDsm: d.wellDsm, roDsm: d.roDsm, ...(d.plants ? { plants: d.plants } : {})
+  };
 }
 
 async function finishSetup(d) {
@@ -378,10 +440,21 @@ function renderFarm() {
       h('div', { class: 'bar-brine', style: `width:${100 - cleanPct}%` })),
     h('p', { class: 'muted' }, `${cleanPct}% ${t('farmRecovery')}`)));
 
+  const paused = last.plants === 'stressed';
+  const why = paused ? null : whyMessage(p, last, t, f);
   view.append(card(t('farmMix'),
-    h('p', { class: 'big' }, advice.status === 'mix' ? t('farmMixValue', { b: bucketWord(advice.bucketsPer10) }) : t('farmMixNone'))));
+    h('p', { class: paused ? 'big alert' : 'big' }, paused ? t('farmMixPaused')
+      : advice.status === 'mix' ? t('farmMixValue', { b: bucketWord(advice.bucketsPer10) }) : t('farmMixNone')),
+    why ? h('details', { class: 'why' }, h('summary', {}, t('farmWhy')), h('p', {}, why)) : null));
 
-  if (advice.status === 'mix') {
+  const proof = plantProof(state.readings);
+  if (state.readings.length > 1) {
+    view.append(card(t('farmProof'), h('p', {}, proof.total
+      ? t('farmProofText', { good: fmtNum(proof.good), total: fmtNum(proof.total) })
+      : t('farmProofNone'))));
+  }
+
+  if (advice.status === 'mix' && !paused) {
     view.append(card(t('farmSaves'),
       h('div', { class: 'stats' },
         stat(`${fmtL(saved.litresPerDay)} L`, t('perDay')),

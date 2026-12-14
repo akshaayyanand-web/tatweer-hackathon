@@ -127,7 +127,11 @@ It works, end to end:
 - [ ] Shared map switched on (needs your Google account, about 10 minutes, see `sync/README.md`)
 - [ ] Bot connected to a real WhatsApp test number (needs your Meta and Cloudflare accounts,
       about 30 minutes, see `bot/README.md`)
-- [ ] Tested with real people (see section 6)
+- [x] Feedback from 2 people outside the team (`proof/TESTING.md`). Changes made because of it:
+      a picture guide and stopwatch for the bucket test, a plain-words RO explainer, a weekly
+      soil and plant check (stressed plants pause the mix), a "Why this mix is safe" card,
+      a "Proof so far" count, and 10 FAO crops instead of 3
+- [ ] Timed test with real farm numbers (RO technician or farm owner)
 
 ## 5. Finding people (we're starting from zero contacts, that's fine)
 

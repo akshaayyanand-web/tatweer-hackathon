@@ -10,6 +10,8 @@ GRAPH_VERSION = "v26.0"
 PHONE_NUMBER_ID = ""
 # Optional: shared well map URL from sync/README.md. Leave empty to switch it off.
 COMMUNITY_URL = ""
+# Picture guide for the bucket test, sent on WhatsApp. Works once the app is on GitHub Pages.
+GUIDE_IMAGE_URL = "https://akshaayyanand-web.github.io/tatweer-hackathon/app/img/bucket-test.png"
 
 # Run `npx wrangler kv namespace create FARMS` and paste the id it prints here.
 [[kv_namespaces]]

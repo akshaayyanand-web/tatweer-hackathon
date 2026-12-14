@@ -10,7 +10,7 @@
 // so the app and the bot always say the same thing.
 import { makeT } from '../../app/js/i18n.js';
 import { makeFormat, parseNum, parseSalt } from '../../app/js/format.js';
-import { toDsm, parseLocation } from '../../app/js/calc.js';
+import { toDsm, parseLocation, CROP_CHOICES } from '../../app/js/calc.js';
 import { setupMessages, weeklyMessages, techSummary } from '../../app/js/report.js';
 
 const MAX_READINGS = 104; // two years of weekly checks
@@ -42,6 +42,8 @@ function command(input) {
 
 // ---------- the questions ----------
 
+const capitalise = s => s.charAt(0).toUpperCase() + s.slice(1);
+
 const num = (key, askKey, extra = {}) => ({ key, kind: 'number', ask: (d, t) => t(askKey), ...extra });
 const BUCKET = [num('cleanSec', 'cleanSec'), num('brineSec', 'brineSec'), num('hours', 'hours')];
 const SALT = [
@@ -54,12 +56,14 @@ const SETUP = [
   { key: 'farm', kind: 'text', ask: (d, t) => t('farmName', { name: d.name }) },
   {
     key: 'crop', kind: 'choice', ask: (d, t) => t('crop'),
-    choices: t => [['dates', t('botCropDates')], ['alfalfa', t('botCropAlfalfa')], ['vegetables', t('botCropVeg')]]
+    choices: t => CROP_CHOICES.map(k => [k, capitalise(t(`crop_${k}`))])
   },
-  num('bucketL', 'bucket', { hint: 'bucketHint' }),
-  ...BUCKET,
+  num('bucketL', 'bucket', { intro: 'roExplain', hint: 'bucketHint' }),
+  { ...BUCKET[0], guide: true }, // first time: send the picture guide
+  ...BUCKET.slice(1),
   { key: 'unit', kind: 'choice', ask: (d, t) => t('botUnit'), choices: () => [['ppm', 'ppm'], ['uS', 'µS/cm'], ['mS', 'mS/cm']] },
-  ...SALT,
+  { ...SALT[0], hint: 'saltHint' },
+  SALT[1],
   num('costPerDay', 'cost', { optional: true }),
   { key: 'well', kind: 'location', optional: true, ask: (d, t) => t('botWellLoc') },
   { key: 'pit', kind: 'location', optional: true, when: d => !!d.well, ask: (d, t) => t('botPitLoc') },
@@ -69,13 +73,22 @@ const SETUP = [
   }
 ];
 
-const WEEKLY = [...BUCKET, ...SALT];
+const WEEKLY = [
+  ...BUCKET,
+  ...SALT,
+  {
+    key: 'plants', kind: 'choice', ask: (d, t) => t('plantsQ'),
+    choices: t => [['good', t('botPlantsGood')], ['crust', t('botPlantsCrust')], ['stressed', t('botPlantsStressed')]]
+  }
+];
 const FLOWS = { setup: SETUP, weekly: WEEKLY };
 
 function prompt(step, draft, t) {
-  const text = step.ask(draft, t) + (step.hint ? `\n\n${t(step.hint)}` : '');
+  const text = (step.intro ? `${t(step.intro)}\n\n` : '') + step.ask(draft, t) + (step.hint ? `\n\n${t(step.hint)}` : '');
   if (step.kind === 'choice') {
-    return { text, buttons: step.choices(t).map(([value, title]) => ({ id: `ans:${value}`, title })) };
+    const options = step.choices(t).map(([value, title]) => ({ id: `ans:${value}`, title }));
+    // WhatsApp allows 3 buttons; longer choices go in a list menu.
+    return options.length > 3 ? { text, list: { button: t('botChoose'), rows: options } } : { text, buttons: options };
   }
   if (step.optional) return { text, buttons: [{ id: 'skip', title: t('botBtnSkip') }] };
   return { text };
@@ -158,6 +171,7 @@ export function handle(prev, input, ctx = {}) {
     if (step) fl.i++;
     while (fl.i < steps.length && steps[fl.i].when && !steps[fl.i].when(fl.draft)) fl.i++;
     if (fl.i < steps.length) {
+      if (steps[fl.i].guide) out.push({ image: 'bucket-guide', text: `${t('guideSteps')}\n\n${t('botTimerTip')}` });
       out.push(prompt(steps[fl.i], fl.draft, t));
       return;
     }
@@ -166,7 +180,10 @@ export function handle(prev, input, ctx = {}) {
     else finishWeekly(fl.draft);
   }
 
-  const readingFrom = d => ({ date: today, cleanSec: d.cleanSec, brineSec: d.brineSec, hours: d.hours, wellDsm: d.wellDsm, roDsm: d.roDsm });
+  const readingFrom = d => ({
+    date: today, cleanSec: d.cleanSec, brineSec: d.brineSec, hours: d.hours,
+    wellDsm: d.wellDsm, roDsm: d.roDsm, ...(d.plants ? { plants: d.plants } : {})
+  });
 
   function finishSetup(d) {
     state.profile = {

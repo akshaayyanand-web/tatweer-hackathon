@@ -3,7 +3,7 @@
 //   node bot/simulate.mjs
 //
 // Type like you would in WhatsApp. Extra commands:
-//   b1 / b2 / b3          press button 1, 2 or 3 of the last message
+//   b1, b2, b3 ...        press a button (or pick from a list) in the last message
 //   /loc 23.12 53.77      send a location pin
 //   /days 7               jump 7 days ahead (to test the weekly trend)
 //   /state                show what the bot has saved
@@ -20,9 +20,11 @@ const today = () => new Date(Date.now() + dayOffset * 86400000).toISOString().sl
 function show(out) {
   for (const m of out) {
     console.log(`\n\x1b[32mMizan:\x1b[0m ${m.text}`);
-    if (m.buttons?.length) {
-      console.log(m.buttons.map((b, i) => `  [b${i + 1}] ${b.title}`).join('\n'));
-      lastButtons = m.buttons;
+    if (m.image) console.log('  (picture: app/img/bucket-test.png)');
+    const options = m.buttons || m.list?.rows;
+    if (options?.length) {
+      console.log(options.map((b, i) => `  [b${i + 1}] ${b.title}`).join('\n'));
+      lastButtons = options;
     }
   }
 }
@@ -46,7 +48,7 @@ for await (const raw of rl) {
   }
 
   let input = { kind: 'text', text: line };
-  const press = line.match(/^b([1-3])$/i);
+  const press = line.match(/^b(\d{1,2})$/i);
   if (press && lastButtons[press[1] - 1]) {
     const b = lastButtons[press[1] - 1];
     input = { kind: 'button', id: b.id, title: b.title };

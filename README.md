@@ -8,13 +8,17 @@ brine in a pit a few hundred metres from the same well.
 
 Mizan is a phone app that talks you through it like a friend would:
 
-1. **Bucket test.** Fill a bucket from the clean pipe and from the brine pipe. Time both.
-   Mizan turns that into litres a day pumped, cleaned and dumped.
-2. **Your mix.** For your crop (date palms, alfalfa, vegetables), it works out how much raw
-   well water you can safely mix back into the RO water. FAO salt limits, with a safety margin.
+1. **Bucket test.** Fill a bucket from the clean pipe and from the brine pipe, and time both
+   with the built-in stopwatch. A picture guide shows how the first time. Mizan turns that into
+   litres a day pumped, cleaned and dumped.
+2. **Your mix.** For your crop (10 crops, from date palms and alfalfa to tomatoes and sorghum),
+   it works out how much raw well water you can safely mix back into the RO water. It uses FAO
+   salt limits with a safety margin, and a "Why this mix is safe" card shows the maths.
    Less RO time means less pumping and less brine.
 3. **Weekly check.** Do the bucket test again each week. Mizan spots a dying membrane
-   (less clean water, saltier RO water) and keeps a chart of your well's salt.
+   (less clean water, saltier RO water) and keeps a chart of your well's salt. It also asks how
+   the plants and soil look: white crust gets salt-flushing advice, and stressed plants pause
+   the mix. Good weeks are counted as proof the mix works.
 4. **Bir Watch (well map).** If you say yes, your well's salt goes on a shared Al Dhafra map,
    rounded to about 1 km. Over time it shows which areas are turning salty.
 5. **WhatsApp.** One tap sends the weekly summary to your RO technician, or the mix to your
@@ -74,8 +78,9 @@ This part is optional. Without it, the map shows only your own well. To switch i
 ## Where the numbers come from
 
 - Crop salt limits: FAO Irrigation and Drainage Paper 29, *Water quality for agriculture*
-  (Ayers & Westcot), Table 4. ECw at 100% yield: date palm 2.7, alfalfa 1.3, tomato and
-  cucumber about 1.7 dS/m. Mizan aims for 85% of that.
+  (Ayers & Westcot), Table 4 (https://www.fao.org/4/t0234e/T0234E03.htm). ECw at 100% yield,
+  in dS/m: date palm 2.7, alfalfa 1.3, Bermuda grass 4.6, barley (forage) 4.0, sorghum 4.5,
+  tomato 1.7, cucumber 1.7, zucchini 3.1, pepper 1.0, orange 1.1. Mizan aims for 85% of that.
 - Salt bands on the map: FAO Paper 29, Table 1 (under 0.7, 0.7 to 3, over 3 dS/m). We split
   "over 3" at 8 so the map is easier to read.
 - Unit conversion: 500 ppm per dS/m. This is the cautious end of the usual 500 to 700 range.
@@ -102,6 +107,7 @@ bot/            WhatsApp bot (Cloudflare Worker + WhatsApp Cloud API)
   simulate.mjs         try the bot in your terminal
 sync/           Google Apps Script for the shared map
 tests/          node:test unit tests
+proof/          testing record: what testers said and what we changed
 ```
 
 Map tiles © OpenStreetMap contributors, via Leaflet.

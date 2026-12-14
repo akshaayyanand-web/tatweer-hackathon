@@ -37,6 +37,6 @@ export function makeFormat(lang, t) {
   const fmtSalt = (dsm, unit) => fmtNum(fromDsm(dsm, unit), unit === 'mS' ? 2 : 0);
   const fmtDist = m => (m >= 1000 ? `${fmtNum(m / 1000, 1)} km` : `${fmtNum(Math.round(m / 10) * 10)} m`);
   const unitLabel = unit => t(`unit_${unit}`);
-  const cropName = crop => t({ dates: 'cropDates', alfalfa: 'cropAlfalfa', vegetables: 'cropVegetables' }[crop]);
+  const cropName = crop => t(`crop_${crop}`);
   return { fmtNum, fmtL, pct, bucketWord, fmtSalt, fmtDist, unitLabel, cropName };
 }

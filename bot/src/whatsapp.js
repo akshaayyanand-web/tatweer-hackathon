@@ -56,9 +56,35 @@ export function parseWebhook(payload) {
 
 const clip = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
-// Turn one { text, buttons? } message into a Cloud API request body.
-// Limits: text 4096 chars; button message body 1024 chars, max 3 buttons, title 20 chars.
+// Turn one { text, buttons?, list?, imageUrl? } message into a Cloud API request body.
+// Limits: text 4096 chars; interactive body 1024 chars; 3 buttons with 20-char titles;
+// list: 10 rows with 24-char titles; image caption 1024 chars.
 export function toGraphBody(to, msg) {
+  if (msg.imageUrl) {
+    return {
+      messaging_product: 'whatsapp',
+      recipient_type: 'individual',
+      to,
+      type: 'image',
+      image: { link: msg.imageUrl, caption: clip(msg.text, 1024) }
+    };
+  }
+  if (msg.list?.rows?.length) {
+    return {
+      messaging_product: 'whatsapp',
+      recipient_type: 'individual',
+      to,
+      type: 'interactive',
+      interactive: {
+        type: 'list',
+        body: { text: clip(msg.text, 1024) },
+        action: {
+          button: clip(msg.list.button, 20),
+          sections: [{ rows: msg.list.rows.slice(0, 10).map(r => ({ id: r.id.slice(0, 200), title: clip(r.title, 24) })) }]
+        }
+      }
+    };
+  }
   if (msg.buttons?.length) {
     return {
       messaging_product: 'whatsapp',

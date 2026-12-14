@@ -129,6 +129,8 @@ Farmers mostly tap buttons. They can also type:
 | help | مساعدة | list of commands |
 
 Location questions take a WhatsApp location pin (📎 → Location) or a Google Maps link.
+The crop question is a WhatsApp list menu (10 crops). The first bucket test comes with a
+picture guide, sent from `GUIDE_IMAGE_URL` in `wrangler.toml` (the PNG in `app/img/`).
 
 ## If something doesn't work
 

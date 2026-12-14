@@ -40,9 +40,15 @@ test('full setup in English gives the same advice as the app', () => {
   assert.ok(texts.some(t => t.includes('460 m from your well')));
   assert.equal(effects.length, 1);
   assert.equal(effects[0].type, 'share');
-  // the crop question came with three buttons
+  // ten crops: too many for buttons, so they come as a WhatsApp list
   const cropQ = out.find(m => m.text.startsWith('What does most of the RO water go to'));
-  assert.deepEqual(cropQ.buttons.map(b => b.id), ['ans:dates', 'ans:alfalfa', 'ans:vegetables']);
+  assert.equal(cropQ.list.rows.length, 10);
+  assert.equal(cropQ.list.rows[0].id, 'ans:dates');
+  assert.ok(cropQ.list.rows.every(r => r.title.length <= 24));
+  // the picture guide comes right before the first timing question
+  const guideAt = out.findIndex(m => m.image === 'bucket-guide');
+  assert.ok(guideAt > 0);
+  assert.ok(out[guideAt + 1].text.startsWith('Hold it under the clean water pipe'));
 });
 
 test('a first message in Arabic switches the bot to Arabic', () => {
@@ -80,7 +86,7 @@ test('a salt reading can carry its own unit', () => {
 test('weekly check spots a tired membrane and a saltier well', () => {
   const first = chat(SETUP_EN, { today: '2026-11-22' }).state;
   const { state, texts } = chat(
-    [text('week'), text('34'), text('50'), text('8'), text('6900'), text('420')],
+    [text('week'), text('34'), text('50'), text('8'), text('6900'), text('420'), btn('ans:good')],
     { state: first, today: '2026-12-06' }
   );
   assert.equal(state.readings.length, 2);
@@ -88,6 +94,25 @@ test('weekly check spots a tired membrane and a saltier well', () => {
   assert.ok(texts.some(t => t.includes('300 → 420 ppm')));
   assert.ok(texts.some(t => t.includes('15% saltier than 14 days ago')));
   assert.ok(texts.some(t => t.includes('add 1 bucket of well water')));
+  assert.equal(state.readings[1].plants, 'good');
+});
+
+test('stressed plants pause the mix in the bot', () => {
+  const first = chat(SETUP_EN, { today: '2026-11-22' }).state;
+  const { state, texts } = chat(
+    [text('week'), text('34'), text('50'), text('8'), text('6900'), text('420'), btn('ans:stressed')],
+    { state: first, today: '2026-12-06' }
+  );
+  assert.ok(texts.some(t => t.includes('go back to RO water only')));
+  assert.ok(!texts.some(t => t.includes('of well water. The mix comes out')));
+  const farm = chat([text('farm')], { state });
+  assert.ok(farm.texts[0].includes('Paused: the plants looked stressed'));
+});
+
+test('setup explains the RO in plain words before the bucket test', () => {
+  const { out } = chat(SETUP_EN.slice(0, 4));
+  assert.ok(out.at(-1).text.startsWith('Quick idea of how your RO works'));
+  assert.ok(out.at(-1).text.includes('How many litres does it hold?'));
 });
 
 test('farm summary, cancel, language switch and delete', () => {
@@ -115,6 +140,23 @@ test('button messages respect WhatsApp limits', () => {
   assert.equal(body.interactive.body.text.length, 1024);
   assert.equal(body.interactive.action.buttons.length, 3);
   assert.ok(body.interactive.action.buttons.every(b => b.reply.title.length <= 20));
+});
+
+test('list and picture messages use the Cloud API format', () => {
+  const list = toGraphBody('971500000000', { text: 'Pick one', list: { button: 'Choose', rows: [{ id: 'ans:dates', title: 'Date palms' }] } });
+  assert.equal(list.interactive.type, 'list');
+  assert.equal(list.interactive.action.sections[0].rows[0].id, 'ans:dates');
+  const pic = toGraphBody('971500000000', { text: 'How to', imageUrl: 'https://example.org/a.png' });
+  assert.equal(pic.type, 'image');
+  assert.equal(pic.image.link, 'https://example.org/a.png');
+});
+
+test('a new crop from the list gives its own safe mix', () => {
+  const steps = SETUP_EN.map(i => (i.kind === 'button' && i.id === 'ans:dates' ? btn('ans:tomato') : i));
+  const { state, texts } = chat(steps);
+  assert.equal(state.profile.crop, 'tomato');
+  // tomato limit is 1.7 dS/m: much less room than date palms
+  assert.ok(texts.some(t => t.includes('Good news for your tomatoes') && t.includes('add 0.5 buckets')));
 });
 
 test('webhook parsing reads text, buttons and locations', () => {

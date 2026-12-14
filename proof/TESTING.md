@@ -1,0 +1,79 @@
+# Mizan: testing record (Milestone 3)
+
+Live app: https://akshaayyanand-web.github.io/tatweer-hackathon/app/
+
+Two people outside our team gave feedback. They are described by role only, and both agreed
+to their answers being written down without their names. Neither runs an RO unit, so they used
+Mizan's example farm: a **simulation** with typical values and a real location near Liwa.
+
+| | Tester 1 | Tester 2 |
+|---|---|---|
+| Role | School security guard who also waters and looks after the school garden (UAE) | Lawyer who owns farms in India that use borewells (groundwater) |
+| How | Conversation, then feedback on the app | Conversation, then a demo of the app, then feedback |
+| Did they use the app themselves? | **[fill in: yes, on their own phone / shown on my phone]** | **[fill in: yes, on their own phone / shown on my phone]** |
+
+Note: the first conversations were not recorded at the time. The answers below were written
+down afterwards from memory, so they are paraphrased, not exact quotes.
+
+## Round 1: the problem (before seeing the app)
+
+**Tester 1 (garden):**
+- Waters the school plants almost every day in summer, using the school's water supply.
+- Has seen **white patches on dry soil**.
+- Thinks fresh water is expensive and not always easy to get for farmers.
+- Has seen water-filtering machines but **doesn't know how they work**.
+- Thinks people "just use the water they think is best" rather than measuring.
+- A phone tool would help "if it's easy to understand and **available in Arabic**".
+
+**Tester 2 (farms in India):**
+- Farms run on borewells. Water shortages in summer, and **sometimes the water turns salty**.
+- Checks water with "basic testing or advice from local people".
+- "Many farmers don't properly measure how much water they use."
+- Would mix groundwater with filtered water **"provided someone could confirm the mixture
+  wouldn't damage the crops"**.
+- Biggest barrier: **trust**. "Farmers would need proof that the recommendations actually work."
+
+## Round 2: after seeing Mizan
+
+**Tester 1 (garden):**
+- It's a good idea and could help farmers save water, especially in the UAE.
+- Looks simple. **WhatsApp is especially useful** because people already know it.
+- Confusing: **"I would need someone to explain how to do the bucket test the first time."**
+- Most useful: seeing **how much water is being wasted**.
+- Would try it if it saves water and money.
+- Would add: **pictures or videos showing how to test the water and use the machine**.
+
+**Tester 2 (farms in India):**
+- Interesting: most farmers don't track how much water they waste.
+- Useful for borewell farms: **tracking water quality over time** helps decisions.
+- Would trust the mix **if it's based on proper testing**. Doesn't want to risk the crops.
+- Most interesting: **the weekly salinity tracking**.
+- Would pay if it really saves money on water and electricity, but would **test it on one farm first**.
+- Would improve: **support for more crops**, since crops tolerate different amounts of salt.
+- Would recommend it **if we can show real savings and proof the advice works**.
+
+## What we learned, and what we changed
+
+| What we heard | What we changed in Mizan |
+|---|---|
+| The bucket test needs explaining the first time; pictures would help (T1) | A **picture guide** to the bucket test shows automatically the first time, with a "Show me how" button after that. On WhatsApp the bot sends it as a picture. |
+| Nobody wants a separate timer (follows from T1) | A **built-in stopwatch**: tap Start when the water hits the bucket, Stop when it's full, and the seconds fill in by themselves. |
+| Doesn't know how the filter machines work (T1) | One plain-words message explains the RO before the bucket test: clean water to the tank, salty brine to the pit. |
+| White patches on dry soil (T1) | A **weekly soil and plant check**. "White crust" gives advice: a deep RO-only watering to wash salt below the roots, and use half the mix. "Plants stressed" **pauses the mix** and sends them to an adviser. |
+| Trust: needs proof the advice is safe (T2) | A **"Why this mix is safe"** card shows the FAO limit for the crop, Mizan's lower safety target, and the maths. A **"Proof so far"** card counts the weeks the plants looked fine. |
+| Different crops tolerate different salt (T2) | **10 crops** instead of 3, each with its official FAO Paper 29 (Table 4) limit: date palm, alfalfa, Bermuda grass, forage barley, sorghum, tomato, cucumber, zucchini, pepper, orange. |
+| Would test on one farm first (T2) | Already built in: "start with half the mix for two weeks". |
+| Arabic and WhatsApp matter (T1) | Confirms the direction. Next: a native speaker checks the Arabic. |
+| Salty borewells in India too (T2) | The same problem exists outside the UAE. Possible later: Hindi, Indian crops and units. |
+
+## Against our pass criteria
+
+- Finish setup alone in under 10 minutes: **not measured yet**
+- Can explain the advice back: **[fill in]**
+- Real bucket test within ±10%: **not possible**; neither tester has an RO unit, so both used the example farm
+- At least 1 would use it again: **yes**. Tester 1 would try it; Tester 2 would test it on one farm.
+
+## Next round
+
+Send both testers the new version and ask them to try the bucket-test guide and the stopwatch.
+Then do a timed test with an RO technician or a farm owner using real numbers.

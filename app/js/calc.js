@@ -10,11 +10,24 @@ export const PPM_PER_DSM = 500;
 
 // Highest irrigation-water salt (ECw, dS/m) each crop takes with no yield loss.
 // Source: FAO Irrigation and Drainage Paper 29 (Ayers & Westcot), Table 4.
+// ECw (dS/m) at 100% yield, from FAO Irrigation and Drainage Paper 29, Table 4.
+// https://www.fao.org/4/t0234e/T0234E03.htm
 export const CROPS = {
   dates: { ecw: 2.7 },
   alfalfa: { ecw: 1.3 },
-  vegetables: { ecw: 1.7 } // tomato and cucumber share this value
+  bermuda: { ecw: 4.6 },    // Bermuda grass (average of varieties)
+  barley: { ecw: 4.0 },     // barley grown for forage
+  sorghum: { ecw: 4.5 },
+  tomato: { ecw: 1.7 },
+  cucumber: { ecw: 1.7 },
+  zucchini: { ecw: 3.1 },
+  pepper: { ecw: 1.0 },
+  orange: { ecw: 1.1 },
+  vegetables: { ecw: 1.7 }  // older farms saved before the crop list grew (tomato and cucumber)
 };
+
+// The order crops are offered in. "vegetables" stays only for farms saved earlier.
+export const CROP_CHOICES = ['dates', 'alfalfa', 'bermuda', 'barley', 'sorghum', 'tomato', 'cucumber', 'zucchini', 'pepper', 'orange'];
 
 // We aim 15% below the FAO limit, to leave room for meter error and hot summers.
 export const SAFETY = 0.85;

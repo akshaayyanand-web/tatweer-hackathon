@@ -10,6 +10,7 @@
 //   PHONE_NUMBER_ID  the WhatsApp phone number ID from Meta's API Setup page
 //   GRAPH_VERSION    Graph API version, e.g. v26.0
 //   COMMUNITY_URL    optional: the shared well map web app URL (see sync/README.md)
+//   GUIDE_IMAGE_URL  optional: public link to the bucket-test picture (app/img/bucket-test.png)
 import { handle } from './conversation.js';
 import { parseWebhook, toGraphBody, verifySignature, userKey } from './whatsapp.js';
 import { roughLocation } from '../../app/js/calc.js';
@@ -17,6 +18,8 @@ import { roughLocation } from '../../app/js/calc.js';
 const uaeToday = () => new Date(Date.now() + 4 * 3600 * 1000).toISOString().slice(0, 10);
 
 async function sendMessage(env, to, msg) {
+  // Pictures need a public link. Without one, send the words only.
+  if (msg.image) msg = env.GUIDE_IMAGE_URL ? { ...msg, imageUrl: env.GUIDE_IMAGE_URL } : { text: msg.text };
   const url = `https://graph.facebook.com/${env.GRAPH_VERSION || 'v26.0'}/${env.PHONE_NUMBER_ID}/messages`;
   const res = await fetch(url, {
     method: 'POST',
