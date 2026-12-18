@@ -1,0 +1,29 @@
+Voiceover for the glass video (ElevenLabs, voice: Tobi, model eleven_v4).
+The first ten paragraphs are vo-main.mp3. The last three are vo-end1, vo-end2 and vo-end3.
+"Mizan" was typed as "Meezan" and "RO" as "R O" only so the voice says them right.
+
+In Al Dhafra, the sand drinks water and gives almost nothing back. Most of every watering runs straight past the roots.
+
+And the wells are salty. Our example well is six thousand parts per million. Too salty for most crops.
+
+So we're making Mizan Gel. Water-holding beads, made from date palm waste that farms already throw away.
+
+But there's a catch. Salt makes a gel hold less water, and it can pull the beads apart.
+
+So we built Mizan, the gel's salt coach. It's free, it runs on any phone, in English and Arabic.
+
+Make a batch. It scales the recipe, times the setting, and if the beads come out runny, it tells you what to change.
+
+Salt test. Soak the beads in your RO water and your well water, then see how much your own salt costs the gel.
+
+Pot test. Sand on its own, against sand with gel. Mizan works out how much more water it held.
+
+Then it builds your plan. Soak the gel in RO water, and mix your irrigation so it's safe for the crop, and for the gel.
+
+And it's still a full RO coach. Bucket test, weekly check, a shared well map, and WhatsApp in one tap.
+
+Every feature came from real people. A school garden keeper. A farm owner who relies on borewells. And a chemistry teacher. Her first try came out as a thick liquid. When she made it again, it formed beads.
+
+Next, we measure how much water those beads hold, in salty water and in sand. That's exactly what Mizan is built to test.
+
+Mizan Gel. Hold water in the sand. Keep the salt away.

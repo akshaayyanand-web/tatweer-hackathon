@@ -1,11 +1,12 @@
 {
   "name": "mizan-gel-video",
   "private": true,
-  "description": "Animated promo for Mizan Gel, made with Remotion.",
+  "description": "Animated promo for Mizan Gel, made with Remotion. Voice, music and sound effects from ElevenLabs.",
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts MizanGel out/mizan-gel.mp4",
-    "still": "remotion still src/index.ts MizanGel out/still.png"
+    "render": "remotion render src/index.ts MizanGelGlass out/mizan-gel-glass.mp4",
+    "still": "remotion still src/index.ts MizanGelGlass out/still.png",
+    "render:classic": "remotion render src/index.ts MizanGel out/mizan-gel.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.550",
