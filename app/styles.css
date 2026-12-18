@@ -131,6 +131,18 @@ button:disabled { opacity: .5; }
 .chart .label { fill: var(--ink); font-size: 12px; }
 .chart .label.small { fill: var(--muted); font-size: 10px; }
 
+/* ---------- gel lab ---------- */
+.gel .label { margin: 12px 0 6px; font-weight: 600; color: var(--palm-dark); }
+.chips.wrap { flex-wrap: wrap; }
+.list { margin: 6px 0 0; padding-inline-start: 20px; line-height: 1.5; }
+.steps { white-space: pre-line; background: var(--sand); border-radius: 12px; padding: 10px 12px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: .88rem; color: var(--muted); }
+.field input { width: 100%; }
+.field.wide { grid-column: 1 / -1; }
+.gel .timer-row { margin: 10px 0 4px; }
+.gel .card > button { width: 100%; }
+
 /* ---------- map ---------- */
 .map-info { padding: 14px 16px 6px; }
 .map-info h2 { margin: 0 0 4px; color: var(--palm-dark); font-size: 1.3rem; }

@@ -1,0 +1,22 @@
+{
+  "name": "mizan-gel-video",
+  "private": true,
+  "description": "Animated promo for Mizan Gel, made with Remotion.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts MizanGel out/mizan-gel.mp4",
+    "still": "remotion still src/index.ts MizanGel out/still.png"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@remotion/fonts": "^4.0.550",
+    "@remotion/transitions": "^4.0.550",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}

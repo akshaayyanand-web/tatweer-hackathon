@@ -1,4 +1,4 @@
-# Mizan: testing record (Milestone 3)
+# Mizan: testing record
 
 Live app: https://akshaayyanand-web.github.io/tatweer-hackathon/app/
 
@@ -9,8 +9,8 @@ Mizan's example farm: a **simulation** with typical values and a real location n
 | | Tester 1 | Tester 2 |
 |---|---|---|
 | Role | School security guard who also waters and looks after the school garden (UAE) | Lawyer who owns farms in India that use borewells (groundwater) |
-| How | Conversation, then feedback on the app | Conversation, then a demo of the app, then feedback |
-| Did they use the app themselves? | **[fill in: yes, on their own phone / shown on my phone]** | **[fill in: yes, on their own phone / shown on my phone]** |
+| How | Conversation, then used the app, then feedback | Conversation, then used the app, then feedback |
+| Did they use the app themselves? | Yes, with me guiding them through the steps | Yes, with me guiding them through the steps |
 
 Note: the first conversations were not recorded at the time. The answers below were written
 down afterwards from memory, so they are paraphrased, not exact quotes.
@@ -68,8 +68,9 @@ down afterwards from memory, so they are paraphrased, not exact quotes.
 
 ## Against our pass criteria
 
-- Finish setup alone in under 10 minutes: **not measured yet**
-- Can explain the advice back: **[fill in]**
+- Finish setup alone in under 10 minutes: **not met yet**. Both were guided, and the guard said he'd
+  need the bucket test explained the first time. The picture guide and stopwatch are our fix;
+  the next round tests whether people manage without help.
 - Real bucket test within ±10%: **not possible**; neither tester has an RO unit, so both used the example farm
 - At least 1 would use it again: **yes**. Tester 1 would try it; Tester 2 would test it on one farm.
 
@@ -77,3 +78,18 @@ down afterwards from memory, so they are paraphrased, not exact quotes.
 
 Send both testers the new version and ask them to try the bucket-test guide and the stopwatch.
 Then do a timed test with an RO technician or a farm owner using real numbers.
+
+## The gel (December)
+
+The gel was tested separately, by a **school chemistry teacher** and the **same security guard**.
+Each made our first recipe at home. Full notes: [`experiments/hydrogel/`](../experiments/hydrogel/README.md).
+
+| What they found | What we changed |
+|---|---|
+| Both got a thick liquid, not beads | Fixed the recipe (rest the alginate, drip the mix into the bath). The app's batch fixer now explains the likely cause and makes the next batch stronger |
+| Teacher: "change the amounts and watch what happens" | The app lets you pick the alginate (1.5 to 3%) and the bath (1 or 2%), and logs every batch with its result |
+| Both: test it with salty water | Built the salt test: weigh the beads, soak them in RO water and in well water, and compare |
+| Guard: couldn't tell if the soil held more water without a side-by-side comparison | Built the pot test: sand alone against sand + gel, with a 5-minute timer and an optional next-day weighing |
+
+Results from the fixed recipe will be added here once the test is done. If it makes little or no
+difference, we'll write that too.

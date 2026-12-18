@@ -78,10 +78,11 @@ export function flows({ bucketL, cleanSec, brineSec, hours }) {
 // How much raw well water can go into the RO water before it gets too salty for the crop.
 // Advice is given as "buckets of well water for every 10 buckets of RO water",
 // always rounded DOWN to the nearest half bucket.
-export function mixAdvice({ wellDsm, roDsm, crop }) {
+// `target` can only be passed lower than the crop's own target (the gel lab does this).
+export function mixAdvice({ wellDsm, roDsm, crop, target: lower }) {
   const cropInfo = CROPS[crop];
   if (!cropInfo) throw new Error('Unknown crop');
-  const target = cropInfo.ecw * SAFETY;
+  const target = Math.min(cropInfo.ecw * SAFETY, lower ?? Infinity);
 
   if (wellDsm <= target) return { status: 'well-ok', share: 1, target };
   if (roDsm >= target) return { status: 'ro-too-salty', share: 0, target };

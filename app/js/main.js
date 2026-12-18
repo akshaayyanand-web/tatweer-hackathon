@@ -1,4 +1,4 @@
-// Mizan: the chat, "My farm" and the well map.
+// Mizan: the chat, "My farm", the gel lab and the well map.
 import { makeT } from './i18n.js';
 import * as store from './store.js';
 import { toDsm, fromDsm, wellTrend, saltBand, distanceM, parseLocation, CROP_CHOICES } from './calc.js';
@@ -9,6 +9,7 @@ import {
 } from './report.js';
 import { communityOn, shareReading, fetchWells } from './community.js';
 import { BOT_NUMBER } from './config.js';
+import { renderGel, planLines, stopGelTimers } from './gel-view.js';
 
 let state = store.load();
 let t = makeT(state.lang);
@@ -302,6 +303,7 @@ function menuButtons() {
   composerEl.append(h('div', { class: 'choices' },
     h('button', { type: 'button', onclick: startWeekly }, t('btnWeekly')),
     h('button', { type: 'button', class: 'ghost', onclick: () => showView('farm') }, t('btnSeeFarm')),
+    h('button', { type: 'button', class: 'ghost', onclick: () => showView('gel') }, t('btnGel')),
     waButton(t('btnShareTech'), techSummary(state.profile, state.readings, t, f), true)
   ));
 }
@@ -474,6 +476,13 @@ function renderFarm() {
   view.append(card(t('farmPit'), h('p', {},
     p.well && p.pit ? `${fmtDist(distanceM(p.well, p.pit))} ${t('farmFromWell')}` : t('farmPitNotMarked'))));
 
+  // Mizan Gel: the same plan the gel lab shows, so the farm page tells the whole story.
+  const gelDone = state.gel.batches.length + state.gel.swells.length + state.gel.pots.length > 0;
+  view.append(card(t('farmGel'),
+    ...(gelDone ? planLines({ state, t, f, unit: p.unit }).map(([text, cls]) => h('p', { class: cls || '' }, text))
+      : [h('p', {}, t('farmGelNone'))]),
+    h('div', { class: 'choices' }, h('button', { type: 'button', class: 'ghost', onclick: () => showView('gel') }, t('btnOpenGel')))));
+
   const toWorker = workerMessage(p, state.readings, t, f);
   view.append(card(t('farmShare'),
     h('div', { class: 'choices' },
@@ -563,8 +572,15 @@ async function renderMap() {
 
 // ---------- tabs and language ----------
 
+const VIEWS = ['chat', 'farm', 'gel', 'map'];
+
+function gelContext() {
+  return { state, t, f, h, save: () => store.save(state), waButton, showView };
+}
+
 function showView(name) {
-  for (const v of ['chat', 'farm', 'map']) {
+  if (name !== 'gel') stopGelTimers();
+  for (const v of VIEWS) {
     $(`#view-${v}`).hidden = v !== name;
     const tab = $(`#tab-${v}`);
     tab.classList.toggle('on', v === name);
@@ -572,6 +588,7 @@ function showView(name) {
   }
   if (name === 'farm') renderFarm();
   if (name === 'map') renderMap();
+  if (name === 'gel') renderGel($('#gel'), gelContext());
 }
 
 function applyLanguage() {
@@ -592,7 +609,7 @@ $('#lang').addEventListener('click', () => {
   startChat();
 });
 
-for (const v of ['chat', 'farm', 'map']) $(`#tab-${v}`).addEventListener('click', () => showView(v));
+for (const v of VIEWS) $(`#tab-${v}`).addEventListener('click', () => showView(v));
 
 applyLanguage();
 showView('chat');

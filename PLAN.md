@@ -7,6 +7,12 @@ Track 1, Environment: Protecting Al Dhafra's water and nature.
 > **Bir Watch**, inside the app, lets farms put their well's salt on a shared map so the
 > region can see where the water is turning.
 
+> **Update, 18 Dec: we changed direction.** The main product is now **Mizan Gel**, water
+> beads made from date palm waste. The app is its salt coach: a new **Gel lab** tab makes the
+> recipe, fixes failed batches, tests the gel against the farm's own water, and gives a gel-aware
+> mixing plan. Everything below about the RO coach still holds, because the RO water is what
+> keeps the gel working. See the README for the current story.
+
 This is our working plan. It isn't a corporate document. If something here stops making
 sense once we talk to real farmers, change it.
 
