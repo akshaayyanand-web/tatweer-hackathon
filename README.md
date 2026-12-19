@@ -3,6 +3,8 @@
 **Water beads made from date palm waste, and a free app that keeps the salt away from them.**
 
 **Try it now (works on a phone):** https://akshaayyanand-web.github.io/tatweer-hackathon/app/
+
+**Judges: start with [`JUDGES.md`](JUDGES.md)** (what is live, what is sample data, how it works, and where the new parts are in the code).
 Set up the example farm in Chat (bucket 10 L, clean pipe 30 s, brine pipe 60 s, RO runs 8 h a
 day, well water 6000 ppm, RO water 300 ppm, well location `23.12, 53.77`, near Liwa), then open
 the **Gel lab** tab.
@@ -27,7 +29,8 @@ enough. It needs low-salt water, and nobody tells farmers how salty is too salty
 **1. Mizan Gel.** Beads made from dried palm leaf powder and food-grade sodium alginate, set in a
 calcium chloride bath. Every ingredient is cheap and food-safe, and there's no lye or lab
 chemical. **Status: prototype.** Two testers made our first recipe and got a thick liquid, not
-beads. We fixed the recipe and are now testing it. Lab notes:
+beads. We fixed the recipe. When our chemistry teacher tester made it again, it formed beads.
+How much water the beads hold, in salty water and in sand, is the next test. Lab notes:
 [`experiments/hydrogel/`](experiments/hydrogel/README.md).
 
 **2. The Mizan app**, the gel's salt coach. It's a chat-style phone app in English and Arabic, with a **Gel lab** tab:
@@ -75,7 +78,14 @@ the gel. That needs the RO and salt data Mizan already collects.
   owns borewell farms in India, used it while we guided them. See [`proof/TESTING.md`](proof/TESTING.md).
 - **The gel:** a school chemistry teacher and the same security guard made our first recipe at
   home. Both got a thick liquid, not beads. Both asked for a side-by-side test and a salt-water
-  test, and that's what the Gel lab's salt test and pot test are. See
+  test, and that's what the Gel lab's salt test and pot test are. The teacher then made it
+  again, and this time it formed beads.
+- **A farm supply shop in Al Dhafra:** we showed Mizan Gel and the app to Al Mohandas
+  Agricultural Materials Co.
+  They said sandy soil doesn't hold water and palm waste is easy to get here, and that farmers
+  will ask how long the beads last, whether they work with salty groundwater, and whether they
+  affect plants. We added a bead-life test and a plant test, and will show results before any
+  claims. See [`proof/TESTING.md`](proof/TESTING.md). See
   [`experiments/hydrogel/`](experiments/hydrogel/README.md).
 
 ## Changes since Milestone 3
@@ -87,6 +97,11 @@ the gel. That needs the RO and salt data Mizan already collects.
   failing before the crop's limit. It's never made bigger.
 - Added a Mizan Gel card to My farm and a Gel lab button to the chat menu.
 - Updated the tagline, the testing record and the gel lab notes. Added 8 tests (38 in total).
+- The gel's second try: the chemistry teacher made it again and it formed beads. Water-holding
+  is not measured yet.
+- Interviewed Al Mohandas Agricultural Materials Co., a farm supply shop in Al Dhafra, and added a bead-life test and a plant test to
+  the gel plan because of it.
+- Added a demo video with voiceover (`video/`, made in code with Remotion).
 
 ## Run it
 

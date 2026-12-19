@@ -1,7 +1,7 @@
 # Mizan Gel: promo video
 
 The demo video, made in code with [Remotion](https://www.remotion.dev) (React).
-About 105 seconds, 1920x1080, 30 fps, with a voiceover, music and sound effects.
+About 2 minutes (121 s), 1920x1080, 30 fps, with a voiceover, music and sound effects.
 
 The phone screens in `public/screens/` are real screenshots of the app, filled with
 an example farm and example gel results. They are labelled as examples in the video.
@@ -26,13 +26,14 @@ All audio was made with ElevenLabs:
 - Sound effects: button press, swish, riser, tap, pop.
 
 The files used in the video are in `public/audio/`. `audio-src/words-take-a.json` holds the
-word timings of the main voiceover. The captions and the animations are timed from it.
+word timings of the main voiceover (`words-shop.json` and `words-next.json` cover the newer clips).
+The captions and the animations are timed from them.
 
 ## Layout
 
 - `src/MizanGlass.tsx`: the video. It places the scenes, the voice, the music and the sound effects.
 - `src/glass/timeline.ts`: one shared timeline: scene times, captions, sound cues, light colour
-- `src/glass/scenes.tsx`: the 14 scenes
+- `src/glass/scenes.tsx`: the 15 scenes
 - `src/glass/kit.tsx`: glass cards, the moving light, camera, phone, cursor, captions, charts
 - `src/MizanGel.tsx`, `src/scenes/`, `src/components.tsx`: the first, silent version
 - `src/theme.ts`: colours and fonts

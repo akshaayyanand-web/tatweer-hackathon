@@ -1,5 +1,5 @@
 Voiceover for the glass video (ElevenLabs, voice: Tobi, model eleven_v4).
-The first ten paragraphs are vo-main.mp3. The last three are vo-end1, vo-end2 and vo-end3.
+The first ten paragraphs are vo-main.mp3. The rest are vo-end1, vo-shop, vo-end2 and vo-end3.
 "Mizan" was typed as "Meezan" and "RO" as "R O" only so the voice says them right.
 
 In Al Dhafra, the sand drinks water and gives almost nothing back. Most of every watering runs straight past the roots.
@@ -24,6 +24,8 @@ And it's still a full RO coach. Bucket test, weekly check, a shared well map, an
 
 Every feature came from real people. A school garden keeper. A farm owner who relies on borewells. And a chemistry teacher. Her first try came out as a thick liquid. When she made it again, it formed beads.
 
-Next, we measure how much water those beads hold, in salty water and in sand. That's exactly what Mizan is built to test.
+Then we showed it to an agricultural materials shop. They said farmers will ask three things. How long do the beads last? Do they work with salty groundwater? And do they affect how plants grow?
+
+Salty groundwater is exactly what Mizan's salt test checks. Next, we measure how much water the beads hold, and how long they last, in different soils. Then we show farmers the results.
 
 Mizan Gel. Hold water in the sand. Keep the salt away.

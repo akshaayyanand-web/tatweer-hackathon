@@ -2,22 +2,28 @@
 // cursor moves, sound cues and the colour of the travelling light.
 // Change a number here and everything that depends on it moves with it.
 import words from '../../audio-src/words-take-a.json';
+import shopWords from '../../audio-src/words-shop.json';
+import nextWords from '../../audio-src/words-next.json';
 
 export const FPS = 30;
 export const s = (sec: number) => Math.round(sec * FPS);
 
 // ---- Voiceover (ElevenLabs, voice "Tobi") --------------------------------
-// vo-main.mp3 is take A cut at 70.72 s. The three ending clips were re-recorded
-// after our chemistry teacher's second try formed beads.
+// vo-main.mp3 is take A cut at 70.72 s. The ending clips were re-recorded after our
+// chemistry teacher's second try formed beads, and after the farm supply shop interview.
+const SHOP_AT = 87.75;
+const NEXT_AT = 101.25;
+const FINALE_AT = 114.26;
 export const VO_START = 1.8; // seconds: the cold open is dry, the voice comes in after the Start press
 export const VO = [
   { file: 'vo-main.mp3', at: VO_START, dur: 70.72 },
   { file: 'vo-end1.mp3', at: 72.9, dur: 14.45 },
-  { file: 'vo-end2.mp3', at: 87.75, dur: 8.59 },
-  { file: 'vo-end3.mp3', at: 96.75, dur: 4.83 },
+  { file: 'vo-shop.mp3', at: SHOP_AT, dur: 13.01 },
+  { file: 'vo-end2.mp3', at: NEXT_AT, dur: 12.51 },
+  { file: 'vo-end3.mp3', at: FINALE_AT, dur: 4.83 },
 ];
 
-export const TOTAL_SEC = 104.5;
+export const TOTAL_SEC = 120.9; // the music track runs out at 121.2 s
 export const TOTAL = s(TOTAL_SEC);
 
 // ---- Scenes (start = when its paragraph is spoken) ------------------------
@@ -34,9 +40,10 @@ export const SCENES = {
   pot: { from: P(49.04), to: P(55.88) },
   plan: { from: P(55.88), to: P(63.12) },
   coach: { from: P(63.12), to: 72.9 },
-  people: { from: 72.9, to: 87.75 },
-  next: { from: 87.75, to: 96.75 },
-  finale: { from: 96.75, to: TOTAL_SEC },
+  people: { from: 72.9, to: SHOP_AT },
+  shop: { from: SHOP_AT, to: NEXT_AT },
+  next: { from: NEXT_AT, to: FINALE_AT },
+  finale: { from: FINALE_AT, to: TOTAL_SEC },
 } as const;
 export type SceneId = keyof typeof SCENES;
 export const OVERLAP = 14; // frames a scene keeps playing while it leaves
@@ -111,9 +118,8 @@ export const CAPTIONS: Phrase[] = [
   even('And a chemistry teacher.', 7.01, 8.42, 72.9),
   even('Her first try came out as a thick liquid.', 8.82, 11.27, 72.9),
   even('When she made it again, it formed beads.', 11.71, 14.25, 72.9),
-  even('Next, we measure how much water those beads hold,', 0, 3.1, 87.75),
-  even('in salty water and in sand.', 3.41, 5.45, 87.75),
-  even("That's exactly what Mizan is built to test.", 5.92, 8.6, 87.75),
+  ...toPhrases(clean(shopWords.words), SHOP_AT),
+  ...toPhrases(clean(nextWords.words), NEXT_AT),
   // no captions in the finale: the tagline is already on screen
 ];
 
@@ -143,6 +149,10 @@ export const CUES: Cue[] = [
   // second try formed beads
   { file: 'pop.mp3', at: 72.9 + 13.6, vol: 0.55 },
   { file: 'pop.mp3', at: 72.9 + 13.85, vol: 0.4 },
+  // the shop's three questions land one by one
+  { file: 'tap.mp3', at: SHOP_AT + 6.24, vol: 0.4 },
+  { file: 'tap.mp3', at: SHOP_AT + 8.16, vol: 0.34 },
+  { file: 'tap.mp3', at: SHOP_AT + 10.56, vol: 0.28 },
   { file: 'press.mp3', at: SCENES.finale.from + 0.05, vol: 0.45 },
 ];
 
@@ -153,7 +163,7 @@ export const musicVolume = (f: number) => {
   const out = Math.min(1, Math.max(0, (TOTAL - f) / FPS));
   // a little lift in the breath before the finale, and after the last line
   const sec = f / FPS;
-  const lift = sec > 101.6 ? 0.34 : 0.2;
+  const lift = sec > SCENES.finale.from + 4.85 ? 0.34 : 0.2;
   return inF * out * lift;
 };
 

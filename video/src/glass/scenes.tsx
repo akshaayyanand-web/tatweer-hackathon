@@ -247,7 +247,7 @@ export const App: React.FC = () => {
   const c = lightColor(useAbs());
   const chips = [
     ['Free', 'no sign-up, no cost', vf('app', 31.52), undefined],
-    ['Any phone', 'works offline too', vf('app', 32.8), undefined],
+    ['Any phone', 'nothing to install', vf('app', 32.8), undefined],
     ['English + عربي', 'both, one tap apart', vf('app', 33.76), kufi],
   ] as const;
   return (
@@ -570,37 +570,85 @@ export const People: React.FC = () => {
 };
 
 // ---------------------------------------------------------------------------
-// 12. Next: measure how much water those beads hold.
+// 12. An agricultural materials shop: what farmers will ask before they use the beads.
+export const Shop: React.FC = () => {
+  const f = useCurrentFrame();
+  const said = [
+    ['Sandy soil does not retain water for long.', ES(1.2)],
+    ['Date palm waste is easily available in this region.', ES(2.2)],
+  ] as const;
+  const asks = [
+    ['How long do the beads last?', 'Next test', C.sand, ES(6.24)],
+    ['Do they work with salty groundwater?', "That's the salt test", C.mint, ES(8.16)],
+    ['Do they affect how plants grow?', 'Next test', C.sand, ES(10.56)],
+  ] as const;
+  const tip = ES(11.6);
+  return (
+    <AbsoluteFill>
+      <Headline x={130} y={70} w={1660} size={62} text="We showed it to an agricultural materials shop." accent={['shop.']} delay={4} />
+      <GlassCard x={130} y={200} w={620} h={610} delay={ES(0.9)} z={0.5}>
+        <Kicker color={C.sand}>Al Mohandas Agricultural Materials Co.</Kicker>
+        <Muted size={20} style={{ marginTop: 8 }}>Farm supply shop, Al Dhafra · from our interview</Muted>
+        {said.map(([q, d]) => (
+          <div key={q} style={{ marginTop: 26, opacity: ramp(f, d, d + 12), transform: `translateY(${(1 - ramp(f, d, d + 12)) * 14}px)` }}>
+            <Big size={30} style={{ fontWeight: 650, lineHeight: 1.25 }}>“{q}”</Big>
+          </div>
+        ))}
+        <div style={{ position: 'absolute', left: 32, right: 32, bottom: 32, opacity: ramp(f, tip, tip + 12) }}>
+          <div style={{ height: 1.5, background: 'rgba(255,255,255,0.14)', marginBottom: 16 }} />
+          <Muted size={17} style={{ letterSpacing: 1.5, fontWeight: 700 }}>THEIR ADVICE</Muted>
+          <div style={{ fontSize: 26, fontWeight: 750, color: C.mint, marginTop: 6, lineHeight: 1.3 }}>Test with different soils and water. Show farmers the results first.</div>
+        </div>
+      </GlassCard>
+      <div style={{ position: 'absolute', left: 810, top: 206, opacity: ramp(f, ES(3.6), ES(3.6) + 12) }}>
+        <Kicker color={C.salt}>Farmers will ask</Kicker>
+      </div>
+      {asks.map(([q, a, col, d], i) => (
+        <GlassCard key={q} x={800} y={250 + i * 190} w={990} h={170} delay={d} z={0.6}>
+          <div style={{ display: 'flex', alignItems: 'center', height: '100%', gap: 24 }}>
+            <div style={{ fontSize: 40, fontWeight: 800, color: 'rgba(255,255,255,0.35)', width: 40 }}>{i + 1}</div>
+            <Big size={36} style={{ flex: 1, fontWeight: 700 }}>{q}</Big>
+            <div style={{ opacity: ramp(f, d + 14, d + 26) }}><Tag color={col}>{a}</Tag></div>
+          </div>
+        </GlassCard>
+      ))}
+    </AbsoluteFill>
+  );
+};
+
+// ---------------------------------------------------------------------------
+// 13. Next: measure the beads, then show farmers.
 export const Next: React.FC = () => {
   const tests = [
-    ['Test 1', 'In salty water', 'Salt test, RO water vs well water', C.salt, ES(3.41)],
-    ['Test 2', 'In sand', 'Pot test, sand alone vs sand + gel', C.water, ES(4.6)],
+    ['Test 1', 'In salty water', 'Salt test: RO water vs well water', C.salt, ES(2.88)],
+    ['Test 2', 'Water held', 'Pot test: sand alone vs sand + gel, in different soils', C.water, ES(6.0)],
+    ['Test 3', 'How long they last', 'The same beads, checked every week', C.sand, ES(7.84)],
   ] as const;
   const f = useCurrentFrame();
   return (
     <AbsoluteFill>
-      <Headline x={160} y={110} w={1600} size={74} align="center" text="Next: how much water do the beads hold?" accent={['water']} delay={2} />
+      <Headline x={160} y={110} w={1600} size={74} align="center" text="Next: measure it, then show farmers." accent={['farmers.']} delay={2} />
       {tests.map(([k, t, sub, col, d], i) => (
-        <GlassCard key={k} x={330 + i * 660} y={300} w={600} h={380} delay={d} z={0.6}>
+        <GlassCard key={k} x={130 + i * 560} y={290} w={520} h={400} delay={d} z={0.6}>
           <Kicker color={col}>{k}</Kicker>
-          <Big size={52} style={{ marginTop: 14 }}>{t}</Big>
-          <Muted size={24} style={{ marginTop: 10 }}>{sub}</Muted>
-          <div style={{ position: 'absolute', left: 28, right: 28, bottom: 28, height: 110, borderRadius: 18, border: '2px dashed rgba(255,255,255,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
+          <Big size={46} style={{ marginTop: 14 }}>{t}</Big>
+          <Muted size={23} style={{ marginTop: 10, lineHeight: 1.35 }}>{sub}</Muted>
+          <div style={{ position: 'absolute', left: 28, right: 28, bottom: 28, height: 100, borderRadius: 18, border: '2px dashed rgba(255,255,255,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
             <div style={{ width: 14, height: 14, borderRadius: '50%', background: col, opacity: 0.4 + 0.6 * Math.abs(Math.sin(f / 10)) }} />
             <div style={{ fontSize: 24, fontWeight: 700, color: 'rgba(244,247,242,0.7)' }}>Result: measuring now</div>
           </div>
         </GlassCard>
       ))}
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 740, display: 'flex', justifyContent: 'center', gap: 16, opacity: ramp(f, ES(5.92), ES(5.92) + 12) }}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 750, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 16, opacity: ramp(f, ES(10.24), ES(10.24) + 12) }}>
         <Tag color={C.sand}>Prototype</Tag>
-        <div style={{ fontSize: 34, fontWeight: 750 }}>That's what Mizan is built to test.</div>
+        <div style={{ fontSize: 34, fontWeight: 750, color: C.text }}>Then we show farmers the results.</div>
       </div>
     </AbsoluteFill>
   );
 };
 
 // ---------------------------------------------------------------------------
-// 13. Finale.
+// 14. Finale.
 export const Finale: React.FC = () => {
   const f = useCurrentFrame();
   const p = usePop(2);

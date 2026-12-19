@@ -1,0 +1,196 @@
+{
+"words": [
+{
+"text": "Salty",
+"start": 0,
+"end": 0.4,
+"type": "word"
+},
+{
+"text": "groundwater",
+"start": 0.48,
+"end": 1.2,
+"type": "word"
+},
+{
+"text": "is",
+"start": 1.28,
+"end": 1.36,
+"type": "word"
+},
+{
+"text": "exactly",
+"start": 1.44,
+"end": 2.08,
+"type": "word"
+},
+{
+"text": "what",
+"start": 2.16,
+"end": 2.32,
+"type": "word"
+},
+{
+"text": "Meezan's",
+"start": 2.36,
+"end": 2.8,
+"type": "word"
+},
+{
+"text": "salt",
+"start": 2.88,
+"end": 3.04,
+"type": "word"
+},
+{
+"text": "test",
+"start": 3.12,
+"end": 3.36,
+"type": "word"
+},
+{
+"text": "checks.",
+"start": 3.44,
+"end": 4.2,
+"type": "word"
+},
+{
+"text": "Next,",
+"start": 4.48,
+"end": 5.04,
+"type": "word"
+},
+{
+"text": "we",
+"start": 5.12,
+"end": 5.2,
+"type": "word"
+},
+{
+"text": "measure",
+"start": 5.28,
+"end": 5.52,
+"type": "word"
+},
+{
+"text": "how",
+"start": 5.6,
+"end": 5.68,
+"type": "word"
+},
+{
+"text": "much",
+"start": 5.76,
+"end": 5.92,
+"type": "word"
+},
+{
+"text": "water",
+"start": 6,
+"end": 6.32,
+"type": "word"
+},
+{
+"text": "the",
+"start": 6.36,
+"end": 6.4,
+"type": "word"
+},
+{
+"text": "beads",
+"start": 6.48,
+"end": 6.72,
+"type": "word"
+},
+{
+"text": "hold,",
+"start": 6.8,
+"end": 7.36,
+"type": "word"
+},
+{
+"text": "and",
+"start": 7.44,
+"end": 7.52,
+"type": "word"
+},
+{
+"text": "how",
+"start": 7.6,
+"end": 7.76,
+"type": "word"
+},
+{
+"text": "long",
+"start": 7.84,
+"end": 7.92,
+"type": "word"
+},
+{
+"text": "they",
+"start": 8,
+"end": 8.16,
+"type": "word"
+},
+{
+"text": "last,",
+"start": 8.24,
+"end": 8.68,
+"type": "word"
+},
+{
+"text": "in",
+"start": 8.72,
+"end": 8.8,
+"type": "word"
+},
+{
+"text": "different",
+"start": 8.88,
+"end": 9.2,
+"type": "word"
+},
+{
+"text": "soils.",
+"start": 9.28,
+"end": 10,
+"type": "word"
+},
+{
+"text": "Then",
+"start": 10.24,
+"end": 10.48,
+"type": "word"
+},
+{
+"text": "we",
+"start": 10.72,
+"end": 10.88,
+"type": "word"
+},
+{
+"text": "show",
+"start": 11,
+"end": 11.12,
+"type": "word"
+},
+{
+"text": "farmers",
+"start": 11.2,
+"end": 11.6,
+"type": "word"
+},
+{
+"text": "the",
+"start": 11.64,
+"end": 11.68,
+"type": "word"
+},
+{
+"text": "results.",
+"start": 12,
+"end": 12.56,
+"type": "word"
+}
+]
+}

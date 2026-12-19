@@ -91,5 +91,32 @@ Each made our first recipe at home. Full notes: [`experiments/hydrogel/`](../exp
 | Both: test it with salty water | Built the salt test: weigh the beads, soak them in RO water and in well water, and compare |
 | Guard: couldn't tell if the soil held more water without a side-by-side comparison | Built the pot test: sand alone against sand + gel, with a 5-minute timer and an optional next-day weighing |
 
-Results from the fixed recipe will be added here once the test is done. If it makes little or no
+**Second try:** the chemistry teacher made the gel again, and this time it formed beads. We have
+not measured how much water the beads hold yet; that is the next step.
+
+Results from the salt test and pot test will be added here once they are done. If it makes little or no
 difference, we'll write that too.
+
+## Al Mohandas Agricultural Materials Co. (December)
+
+We showed Mizan Gel and the app to a representative of **Al Mohandas Agricultural Materials
+Co.**, an agricultural materials shop in Al Dhafra that sells to farmers. The shop agreed to
+be named here; the representative is not named. They saw a demo; they did not use the app themselves. Their
+answers, as written down at the interview:
+
+| Question | Their answer |
+|---|---|
+| Do farmers in this area face problems with water wastage? | Yes. Water management is an important issue, especially because sandy soil does not retain water for long. |
+| What do you think about making hydrogel from date palm waste? | An interesting idea, because date palm waste is easily available in this region and could be put to good use. |
+| Would farmers be interested in using these beads? | Possibly, especially if they are affordable and can help reduce the amount of irrigation water needed. |
+| What concerns would farmers have? | How long the beads last, whether they work with salty groundwater, and whether they affect plant growth. |
+| What improvements would you suggest? | Test the beads with different types of soil and water, and show farmers the results before recommending wider use. |
+
+| What they raised | What we did |
+|---|---|
+| Do the beads work with salty groundwater? | This is what the app's salt test measures, with the farm's own RO water and well water |
+| How long do the beads last? | Added a bead-life test to the gel plan: the same beads, weighed every week (Test 4) |
+| Do they affect plant growth? | Added a plant test: the same seedlings in sand and in sand + gel (Test 5) |
+| Test different soils and water | The pot test will be run with more than one soil, and with RO water and well water |
+| Show farmers the results first | No claims about the gel until these results are in. We will share them with Al Mohandas first |
+

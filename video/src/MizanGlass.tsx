@@ -5,7 +5,7 @@ import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from 'remo
 import { inter } from './theme';
 import { AbsFrame, Captions, Scene, StageBack, StageBloom } from './glass/kit';
 import { CUES, MUSIC_IN, OVERLAP, SCENES, SceneId, TOTAL, VO, musicVolume, s } from './glass/timeline';
-import { App, Batch, Catch, Coach, Finale, Gel, Next, Open, People, Plan, Pot, Salt, SaltTest, Sand } from './glass/scenes';
+import { App, Batch, Catch, Coach, Finale, Gel, Next, Open, People, Plan, Pot, Salt, SaltTest, Sand, Shop } from './glass/scenes';
 
 export { TOTAL };
 
@@ -22,7 +22,8 @@ const VIEWS: Record<SceneId, { el: React.ReactNode; tilt?: [number, number] }> =
   plan: { el: <Plan />, tilt: [-2, -2] },
   coach: { el: <Coach />, tilt: [0, 3] },
   people: { el: <People />, tilt: [3, -2] },
-  next: { el: <Next />, tilt: [-3, 1] },
+  shop: { el: <Shop />, tilt: [-3, 2] },
+  next: { el: <Next />, tilt: [3, 1] },
   finale: { el: <Finale />, tilt: [0, -3] },
 };
 

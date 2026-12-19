@@ -62,6 +62,9 @@ were written down afterwards and are paraphrased.
   without comparing over several days.
 - Suggested: make it thicker, try different soils, and test it with salty water.
 
+**Second try:** the chemistry teacher made it again, and **this time it formed beads.** Water-holding
+has not been measured yet.
+
 **What we learned:** the first recipe didn't make a gel. Our best guesses why:
 - The alginate wasn't fully dissolved (it needs time to rest).
 - The calcium was too weak, or was stirred into the mix instead of the mix being dripped into the calcium.
@@ -90,6 +93,18 @@ drains out in 5 minutes. Water held = 100 ml minus what drained.
 | Salt test | Plain water | Salty water (6 g/L) |
 |---|---|---|
 | Beads after 30 minutes | | |
+
+Added after Al Mohandas Agricultural Materials Co., a shop in Al Dhafra, told us what farmers will ask
+(see [`proof/TESTING.md`](../../proof/TESTING.md)):
+
+**Test 4: bead life.** Keep 20 g of beads in damp sand. Once a week, take them out, pat dry and
+weigh them, then check if they still swell in water. Write down the week they stop working.
+
+**Test 5: plants.** Two pots of the same seedlings, one in sand and one in sand + gel, watered the
+same. Compare height and leaf colour after two weeks.
+
+The pot test (Tests 1 and 2) should also be repeated in more than one soil, with RO water and with
+well water.
 
 **Result:** (fill in from the real test, including if it made little or no difference)
 
